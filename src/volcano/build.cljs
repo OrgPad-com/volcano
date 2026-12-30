@@ -35,13 +35,15 @@
   "Build a single page-id of the given keyword and hiccup."
   [page-id {:keys [pages routes target-dir] :as config}]
   (println "Building page" page-id "...")
-  (let [{:keys [output-path]} (get pages page-id)
+  (let [{:keys [output-path doctype] :or {doctype (:doctype config true)}} (get pages page-id)
         route (or output-path (b/path-for routes page-id))
         path (str target-dir route)
         hiccup (generate-hiccup page-id config)
         content (-> (rdom-server/render-to-static-markup hiccup)
                     (str/replace #"volcanoon" "on"))]
-    (fs/writeFileSync path content)))
+    (fs/writeFileSync path (if (and doctype (re-find #"^<html[\s>]" content))
+                             (str "<!DOCTYPE html>\n" content)
+                             content))))
 
 (defn- build-pages!
   "Builds all sites."

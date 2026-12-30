@@ -1,10 +1,13 @@
-{:source-paths ["src"]
- :dependencies [[reagent "0.10.0"]
-                [binaryage/devtools "0.9.10"]
+{:source-paths ["src" "test"]
+ :dependencies [[reagent "1.1.1"]
+                [binaryage/devtools "1.0.7"]
                 [bidi "2.1.6"]
                 [venantius/accountant "0.2.5"]]
  :nrepl        {:port 9500}
- :builds       {:example       {:target     :browser
+ :builds       {:test          {:target    :node-test
+                                :output-to "target/test.js"
+                                :autorun   true}
+                :example       {:target     :browser
                                 :output-dir "example/resources/js"
                                 :asset-path "/js"
                                 :modules    {:main {:init-fn volcano.example.dev/init}}
